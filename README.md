@@ -1,2 +1,2 @@
-# meal-planner
+# fitkit
 my first python project
