@@ -2,7 +2,10 @@
 workout = {
     "date": "2026-11-27",
     "sets": [
-        {"exercise": "rdl", "set type": "warm up", "weight": 20.0, "reps": 15}
+        {"exercise": "rdl", "set type": "warm up", "weight": 20.0, "reps": 15},
+        {"exercise": "rdl", "set type": "working", "weight": 45.0, "reps": 7},
+        {"exercise": "rdl", "set type": "heavier", "weight": 45.0, "reps": 10}
     ]
 }      
 print(workout)
+
