@@ -7,5 +7,6 @@ workout = {
         {"exercise": "rdl", "set type": "heavier", "weight": 45.0, "reps": 10}
     ]
 }      
-print(workout)
 
+for one_set in workout["sets"]:
+    print(one_set)
