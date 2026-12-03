@@ -8,10 +8,27 @@ workout = {
 
         {"exercise": "goblet squat", "set type": "warm up", "weight": 25.0, "reps": 15},
         {"exercise": "goblet squat", "set type": "working", "weight": 55.0, "reps": 10},             
-        {"exercise": "goblet squat", "set type": "heavier", "weight": 60.0, "reps": 4}
+        {"exercise": "goblet squat", "set type": "heavier", "weight": 60.0, "reps": 6},
+
+        {"exercise": "lunges", "set type": "warm up", "weight": 15.0, "reps": 15},
+        {"exercise": "lunges", "set type": "working", "weight": 30.0, "reps": 10},             
+        {"exercise": "lunges", "set type": "heavier", "weight": 35.0, "reps": 4},
+        
+        {"exercise": "hip adductor in", "set type": "warm up", "weight": 10.0, "reps": 15},
+        {"exercise": "hip adductor in", "set type": "working", "weight": 20.0, "reps": 10},             
+        {"exercise": "hip adductor in", "set type": "heavier", "weight": 20.0, "reps": 10},
+
+        {"exercise": "hip abductor out", "set type": "warm up", "weight": 20.0, "reps": 15},
+        {"exercise": "hip abductor out", "set type": "working", "weight": 40.0, "reps": 10},             
+        {"exercise": "hip abductor out", "set type": "heavier", "weight": 50.0, "reps": 10},
+
+        {"exercise": "hip thrust", "set type": "warm up", "weight": 65.0, "reps": 15},
+        {"exercise": "hip thrust", "set type": "working", "weight": 135.0, "reps": 10},             
+        {"exercise": "hip thrust", "set type": "heavier", "weight": 155.0, "reps": 6},
+        {"exercise": "hip thrust", "set type": "heavier", "weight": 155.0, "reps": 7}
     ]
 }      
 print(workout["date"])
 for one_set in workout["sets"]:
     print(one_set["exercise"],one_set["set type"],one_set["weight"],"lbs x",one_set["reps"])
-
+    
