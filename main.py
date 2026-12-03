@@ -30,5 +30,4 @@ workout = {
 }      
 print(workout["date"])
 for one_set in workout["sets"]:
-    print(one_set["exercise"],one_set["set type"],one_set["weight"],"lbs x",one_set["reps"])
-    
+    print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]} lbs x {one_set["reps"]}")
