@@ -25,8 +25,11 @@ workout = {
         {"exercise": "hip thrust", "set type": "warm up", "weight": 65.0, "reps": 15},
         {"exercise": "hip thrust", "set type": "working", "weight": 135.0, "reps": 10},             
         {"exercise": "hip thrust", "set type": "heavier", "weight": 155.0, "reps": 6},
-        {"exercise": "hip thrust", "set type": "heavier", "weight": 155.0, "reps": 7}
-    ]
+        {"exercise": "hip thrust", "set type": "heavier", "weight": 155.0, "reps": 7},
+            ],
+  "cardio": [
+        {"activity type": "walk", "minutes": 20.0, "incline": 15.0, "speed": 2.5}
+            ]
 }      
 print(workout["date"])
 previous_exercise = ""
