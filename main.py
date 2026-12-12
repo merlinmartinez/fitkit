@@ -30,7 +30,9 @@ workout = {
   "cardio": [
         {"activity type": "walk", "minutes": 20.0, "incline": 15.0, "speed": 2.5}
             ]
-}      
+} 
+
+#print date and each set with a gap between exercises
 print(workout["date"])
 previous_exercise = ""
 for one_set in workout["sets"]:
@@ -38,3 +40,9 @@ for one_set in workout["sets"]:
         print()
     print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}")
     previous_exercise = one_set["exercise"]
+
+print()
+
+#print cardio 
+for one_cardio in workout["cardio"]:
+    print(f"cardio - {one_cardio["activity type"]}: {one_cardio["minutes"]:g} min, incline: {one_cardio["incline"]:g}, speed: {one_cardio["speed"]:g}")
