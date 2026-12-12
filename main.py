@@ -38,7 +38,10 @@ previous_exercise = ""
 for one_set in workout["sets"]:
     if one_set["exercise"] != previous_exercise:
         print()
-    print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}")
+    if "note" in one_set:
+        print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})")
+    else:
+        print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}")
     previous_exercise = one_set["exercise"]
 
 print()
