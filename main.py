@@ -32,20 +32,22 @@ workout = {
             ]
 } 
 
-#print date and each set with a gap between exercises
-print(workout["date"])
-previous_exercise = ""
-for one_set in workout["sets"]:
-    if one_set["exercise"] != previous_exercise:
-        print()
-    if "note" in one_set:
-        print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})")
-    else:
-        print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}")
-    previous_exercise = one_set["exercise"]
+#print date and each set (with notes) with a gap between exercises
 
-print()
+print(workout["date"]) #print workout date
+previous_exercise = "" #create a variable , empty note to remember the last exercise
+for one_set in workout["sets"]: #for=go thru the sets list one at a time 
+    if one_set["exercise"] != previous_exercise: #if singular set isnt the same exercise as the previous one
+        print() #separate with a gap
+    if "note" in one_set: #if set has a note
+        print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})") #print the set with its note
+    else: #if set does not have a note
+        print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it
+    previous_exercise = one_set["exercise"] #rmm this sets exercise for the next set
+
+print() #gap
 
 #print cardio after a gap
-for one_cardio in workout["cardio"]:
-    print(f"cardio - {one_cardio["activity type"]}: {one_cardio["minutes"]:g} min, incline: {one_cardio["incline"]:g}, speed: {one_cardio["speed"]:g}")
+
+for one_cardio in workout["cardio"]: #for=go thru each cardio set in the list one at a time 
+    print(f"cardio - {one_cardio["activity type"]}: {one_cardio["minutes"]:g} min, incline: {one_cardio["incline"]:g}, speed: {one_cardio["speed"]:g}") #print cardio line
