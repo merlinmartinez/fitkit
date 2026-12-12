@@ -4,7 +4,7 @@ workout = {
     "sets": [
         {"exercise": "rdl", "set type": "warm up", "weight": 20.0, "reps": 15},
         {"exercise": "rdl", "set type": "working", "weight": 45.0, "reps": 7},
-        {"exercise": "rdl", "set type": "heavier", "weight": 45.0, "reps": 10},
+        {"exercise": "rdl", "set type": "heavier", "weight": 45.0, "reps": 10, "note": "grip slipping"},
 
         {"exercise": "goblet squat", "set type": "warm up", "weight": 25.0, "reps": 15},
         {"exercise": "goblet squat", "set type": "working", "weight": 55.0, "reps": 10},             
@@ -20,7 +20,7 @@ workout = {
 
         {"exercise": "hip abductor out", "set type": "warm up", "weight": 20.0, "reps": 15},
         {"exercise": "hip abductor out", "set type": "working", "weight": 40.0, "reps": 10},             
-        {"exercise": "hip abductor out", "set type": "heavier", "weight": 50.0, "reps": 10},
+        {"exercise": "hip abductor out", "set type": "heavier", "weight": 50.0, "reps": 10, "note": "reduced range"},
 
         {"exercise": "hip thrust", "set type": "warm up", "weight": 65.0, "reps": 15},
         {"exercise": "hip thrust", "set type": "working", "weight": 135.0, "reps": 10},             
@@ -43,6 +43,6 @@ for one_set in workout["sets"]:
 
 print()
 
-#print cardio 
+#print cardio after a gap
 for one_cardio in workout["cardio"]:
     print(f"cardio - {one_cardio["activity type"]}: {one_cardio["minutes"]:g} min, incline: {one_cardio["incline"]:g}, speed: {one_cardio["speed"]:g}")
