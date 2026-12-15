@@ -32,14 +32,42 @@ workouts =[
     "cardio": [
             {"activity type": "walk", "minutes": 20.0, "incline": 15.0, "speed": 2.5}
                 ]
-    } 
+    },
+
+    {
+        "date": "2026-12-10",
+        "sets": [
+             {"exercise": "rdl", "set type": "warm up", "weight": 20.0, "reps": 15},
+             {"exercise": "rdl", "set type": "working", "weight": 45.0, "reps": 8, "note": "grip gave out"},
+             {"exercise": "rdl", "set type": "heavier", "weight": 50.0, "reps": 6},
+ 
+             {"exercise": "barbell squat", "set type": "warm up", "weight": 45.0, "reps": 15},
+             {"exercise": "barbell squat", "set type": "working", "weight": 95.0, "reps": 8},             
+             {"exercise": "barbell squat", "set type": "heavier", "weight": 95.0, "reps": 8},
+
+             {"exercise": "lunges", "set type": "warm up", "weight": 15.0, "reps": 15},
+             {"exercise": "lunges", "set type": "working", "weight": 30.0, "reps": 12},             
+             {"exercise": "lunges", "set type": "heavier", "weight": 35.0, "reps": 6},
+             
+             {"exercise": "hip adductor in", "set type": "warm up", "weight": 10.0, "reps": 15},
+             {"exercise": "hip adductor in", "set type": "working", "weight": 20.0, "reps": 10},             
+             {"exercise": "hip adductor in", "set type": "heavier", "weight": 30.0, "reps": 5},
+ 
+             {"exercise": "hip abductor out", "set type": "warm up", "weight": 20.0, "reps": 15},
+             {"exercise": "hip abductor out", "set type": "working", "weight": 50.0, "reps": 10},             
+             {"exercise": "hip abductor out", "set type": "heavier", "weight": 55.0, "reps": 10},
+ 
+             {"exercise": "hip thrust", "set type": "warm up", "weight": 90.0, "reps": 15},
+             {"exercise": "hip thrust", "set type": "working", "weight": 185.0, "reps": 8},             
+             {"exercise": "hip thrust", "set type": "heavier", "weight": 185.0, "reps": 5},
+                 ],
+     "cardio": []
+    }
 ]
 
-#for each page in the binder above print=
-for one_workout in workouts:
+for one_workout in workouts: #for each workout in the dictionary above print=
 
-#print date and each set (with notes) with a gap between exercises
-
+    #summary= print date and each set (with notes) with a gap between exercises
     print(one_workout["date"]) #print workout date
     previous_exercise = "" #create a variable , empty note to remember the last exercise
     for one_set in one_workout["sets"]: #for=go thru the sets list one at a time 
@@ -54,7 +82,8 @@ for one_workout in workouts:
     print() #gap
 
     #print cardio after a gap
-
     for one_cardio in one_workout["cardio"]: #for=go thru each cardio set in the list one at a time 
         print(f"cardio - {one_cardio["activity type"]}: {one_cardio["minutes"]:g} min, incline: {one_cardio["incline"]:g}, speed: {one_cardio["speed"]:g}") #print cardio line
+
+    print() #gap
 
