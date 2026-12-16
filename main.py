@@ -1,69 +1,6 @@
-# stores workout from nov 27
-workouts =[
-
-        {
-        "date": "2026-11-27",
-        "sets": [
-            {"exercise": "rdl", "set type": "warm up", "weight": 20.0, "reps": 15},
-            {"exercise": "rdl", "set type": "working", "weight": 45.0, "reps": 7},
-            {"exercise": "rdl", "set type": "heavier", "weight": 45.0, "reps": 10, "note": "grip slipping"},
-
-            {"exercise": "goblet squat", "set type": "warm up", "weight": 25.0, "reps": 15},
-            {"exercise": "goblet squat", "set type": "working", "weight": 55.0, "reps": 10},             
-            {"exercise": "goblet squat", "set type": "heavier", "weight": 60.0, "reps": 6},
-
-            {"exercise": "lunges", "set type": "warm up", "weight": 15.0, "reps": 15},
-            {"exercise": "lunges", "set type": "working", "weight": 30.0, "reps": 10},             
-            {"exercise": "lunges", "set type": "heavier", "weight": 35.0, "reps": 4},
-            
-            {"exercise": "hip adductor in", "set type": "warm up", "weight": 10.0, "reps": 15},
-            {"exercise": "hip adductor in", "set type": "working", "weight": 20.0, "reps": 10},             
-            {"exercise": "hip adductor in", "set type": "heavier", "weight": 20.0, "reps": 10},
-
-            {"exercise": "hip abductor out", "set type": "warm up", "weight": 20.0, "reps": 15},
-            {"exercise": "hip abductor out", "set type": "working", "weight": 40.0, "reps": 10},             
-            {"exercise": "hip abductor out", "set type": "heavier", "weight": 50.0, "reps": 10, "note": "reduced range"},
-
-            {"exercise": "hip thrust", "set type": "warm up", "weight": 65.0, "reps": 15},
-            {"exercise": "hip thrust", "set type": "working", "weight": 135.0, "reps": 10},             
-            {"exercise": "hip thrust", "set type": "heavier", "weight": 155.0, "reps": 6},
-            {"exercise": "hip thrust", "set type": "heavier", "weight": 155.0, "reps": 7},
-                ],
-    "cardio": [
-            {"activity type": "walk", "minutes": 20.0, "incline": 15.0, "speed": 2.5}
-                ]
-    },
-
-    {
-        "date": "2026-12-10",
-        "sets": [
-             {"exercise": "rdl", "set type": "warm up", "weight": 20.0, "reps": 15},
-             {"exercise": "rdl", "set type": "working", "weight": 45.0, "reps": 8, "note": "grip gave out"},
-             {"exercise": "rdl", "set type": "heavier", "weight": 50.0, "reps": 6},
- 
-             {"exercise": "barbell squat", "set type": "warm up", "weight": 45.0, "reps": 15},
-             {"exercise": "barbell squat", "set type": "working", "weight": 95.0, "reps": 8},             
-             {"exercise": "barbell squat", "set type": "heavier", "weight": 95.0, "reps": 8},
-
-             {"exercise": "lunges", "set type": "warm up", "weight": 15.0, "reps": 15},
-             {"exercise": "lunges", "set type": "working", "weight": 30.0, "reps": 12},             
-             {"exercise": "lunges", "set type": "heavier", "weight": 35.0, "reps": 6},
-             
-             {"exercise": "hip adductor in", "set type": "warm up", "weight": 10.0, "reps": 15},
-             {"exercise": "hip adductor in", "set type": "working", "weight": 20.0, "reps": 10},             
-             {"exercise": "hip adductor in", "set type": "heavier", "weight": 30.0, "reps": 5},
- 
-             {"exercise": "hip abductor out", "set type": "warm up", "weight": 20.0, "reps": 15},
-             {"exercise": "hip abductor out", "set type": "working", "weight": 50.0, "reps": 10},             
-             {"exercise": "hip abductor out", "set type": "heavier", "weight": 55.0, "reps": 10},
- 
-             {"exercise": "hip thrust", "set type": "warm up", "weight": 90.0, "reps": 15},
-             {"exercise": "hip thrust", "set type": "working", "weight": 185.0, "reps": 8},             
-             {"exercise": "hip thrust", "set type": "heavier", "weight": 185.0, "reps": 5},
-                 ],
-     "cardio": []
-    }
-]
+import json #grab the json tool
+with open("workouts.json") as file: #open workouts.json and call it file, closes aurtomatically after
+        workouts = json.load(file) #read file and put data into the box workouts
 
 for one_workout in workouts: #for each workout in the dictionary above print=
 
@@ -86,4 +23,3 @@ for one_workout in workouts: #for each workout in the dictionary above print=
         print(f"cardio - {one_cardio["activity type"]}: {one_cardio["minutes"]:g} min, incline: {one_cardio["incline"]:g}, speed: {one_cardio["speed"]:g}") #print cardio line
 
     print() #gap
-
