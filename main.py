@@ -1,4 +1,5 @@
 import json #grab the json tool
+from datetime import date #grad the date tool from the datetime toolbox
 with open("workouts.json") as file: #open workouts.json and call it file, closes aurtomatically after
         workouts = json.load(file) #read file and put data into the box workouts
 
@@ -23,3 +24,28 @@ for one_workout in workouts: #for each workout in the dictionary above print=
         print(f"cardio - {one_cardio["activity type"]}: {one_cardio["minutes"]:g} min, incline: {one_cardio["incline"]:g}, speed: {one_cardio["speed"]:g}") #print cardio line
 
     print() #gap
+
+
+set_types = {"1": "warm up", "2": "working", "3": "heavier"} #menu that turns 1/2/3 into set type word
+
+today = date.today().isoformat() #get todays date as text, put it in box "today"
+print(today) #print todays date
+answer = input("date (press enter for today): ") #ask for date, put it in box "answer"
+if answer == "": #if nothing was typed & enter was pressed
+    workout_date = today #use todays date
+else: #otherwise
+    workout_date = answer #use data that was typed
+print(workout_date) #test: show final date
+
+exercise = input("exercise: ") #asks user for input and assigns it to box labeled exercise
+print(exercise) #print info in labeled box
+
+set_type = input("set type (1=warmup 2=working 3=heavier): ") #ask for set type #, save in box "set_type"
+print(set_types[set_type]) #test: look up # in meny, show word
+
+weight = float(input("weight: ")) #ask for weight, turn into dec
+print(weight) #test: show the weight
+
+reps = int(input("reps: ")) #ask for reps, turn into whole #
+print(reps) #test: show the reps
+
