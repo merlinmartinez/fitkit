@@ -36,22 +36,29 @@ else: #otherwise
     workout_date = answer #use data that was typed
 print(workout_date) #print workout date
 
-exercise = input("exercise: ") #asks user for input and assigns it to box labeled exercise
-print(exercise) #print info in labeled box
+new_sets = []
+while True:
 
-set_type = input("set type (1=warmup 2=working 3=heavier): ") #ask for set type #, save in box "set_type"
-print(set_types[set_type]) #test: look up # in meny, show word
+    exercise = input("exercise: ") #asks user for input and assigns it to box labeled exercise
+    print(exercise) #print info in labeled box
+    if exercise == "":
+        break   
 
-weight = float(input("weight: ")) #ask for weight, turn into dec
-print(weight) #test: show the weight
 
-reps = int(input("reps: ")) #ask for reps, turn into whole #
-print(reps) #test: show the reps
+    set_type = input("set type (1=warmup 2=working 3=heavier): ") #ask for set type #, save in box "set_type"
+    print(set_types[set_type]) #test: look up # in meny, show word
 
-new_set = {"exercise": exercise, "set type": set_types[set_type], "weight": weight, "reps": reps}
-print(new_set)
+    weight = float(input("weight: ")) #ask for weight, turn into dec
+    print(weight) #test: show the weight
 
-new_workout = {"date": workout_date, "sets": [new_set], "cardio": []}
+    reps = int(input("reps: ")) #ask for reps, turn into whole #
+    print(reps) #test: show the reps
+
+    new_set = {"exercise": exercise, "set type": set_types[set_type], "weight": weight, "reps": reps}
+    print(new_set)
+    new_sets.append(new_set)
+
+new_workout = {"date": workout_date, "sets": new_sets, "cardio": []}
 print(new_workout)
 
 workouts.append(new_workout)
