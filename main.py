@@ -1,10 +1,13 @@
+#tools
 import json #grab the json tool
-from datetime import date #grad the date tool from the datetime toolbox
+from datetime import date #grab the date tool from the datetime toolbox
+
+#load my saved workouts
 with open("workouts.json") as file: #open workouts.json and call it file, closes automatically after
-        workouts = json.load(file) #read file and put data into the box workouts
+    workouts = json.load(file) #read file and put data into the box workouts
 
-for one_workout in workouts: #for each workout in the dictionary above print=
-
+#print every workout like my gym log
+for one_workout in workouts: #for go thru each workout in the list  and print it
     #summary= print date and each set (with notes) with a gap between exercises
     print(one_workout["date"]) #print workout date
     previous_exercise = "" #create a variable , empty note to remember the last exercise
@@ -17,50 +20,42 @@ for one_workout in workouts: #for each workout in the dictionary above print=
             print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it
         previous_exercise = one_set["exercise"] #rmm this sets exercise for the next set
 
-    print() #gap
+    print() #gap before cardio
 
     #print cardio after a gap
     for one_cardio in one_workout["cardio"]: #for=go thru each cardio set in the list one at a time 
         print(f"cardio - {one_cardio["activity type"]}: {one_cardio["minutes"]:g} min, incline: {one_cardio["incline"]:g}, speed: {one_cardio["speed"]:g}") #print cardio line
 
-    print() #gap
+    print() #gap between days
 
-
+#set type menu
 set_types = {"1": "warm up", "2": "working", "3": "heavier"} #menu that turns 1/2/3 into set type word
 
+#ask for the date
 today = date.today().isoformat() #get todays date as text, put it in box "today"
 answer = input("date (press enter for today): ") #ask for date, put it in box "answer"
 if answer == "": #if nothing was typed & enter was pressed
     workout_date = today #use todays date
 else: #otherwise
-    workout_date = answer #use data that was typed
+    workout_date = answer #use date that was typed
 print(workout_date) #print workout date
 
-new_sets = []
-while True:
-
-    exercise = input("exercise: ") #asks user for input and assigns it to box labeled exercise
-    print(exercise) #print info in labeled box
-    if exercise == "":
-        break   
-
+#ask for sets until Enter is pressed
+new_sets = [] #empty folder to collect the sets
+while True: #repeat forever (until break)
+    exercise = input("exercise: ") #ask user for exercise
+    if exercise == "": #if nothing was typed
+        break #stop the loop
 
     set_type = input("set type (1=warmup 2=working 3=heavier): ") #ask for set type #, save in box "set_type"
-    print(set_types[set_type]) #test: look up # in meny, show word
-
     weight = float(input("weight: ")) #ask for weight, turn into dec
-    print(weight) #test: show the weight
-
     reps = int(input("reps: ")) #ask for reps, turn into whole #
-    print(reps) #test: show the reps
+   
+    new_set = {"exercise": exercise, "set type": set_types[set_type], "weight": weight, "reps": reps}  #put 4 answers into 1 set
+    new_sets.append(new_set) #add this set to folder
 
-    new_set = {"exercise": exercise, "set type": set_types[set_type], "weight": weight, "reps": reps}
-    print(new_set)
-    new_sets.append(new_set)
-
-new_workout = {"date": workout_date, "sets": new_sets, "cardio": []}
-print(new_workout)
-
-workouts.append(new_workout)
-with open("workouts.json","w") as file:
-    json.dump( workouts , file , indent=4 )
+#build the new workout and save it
+new_workout = {"date": workout_date, "sets": new_sets, "cardio": []} #the new page
+workouts.append(new_workout) #add it to the end of the list
+with open("workouts.json", "w") as file: #open file to write
+    json.dump(workouts, file, indent=4) #write all workouts into it neatly
