@@ -33,11 +33,11 @@ set_types = {"1": "warm up", "2": "working", "3": "heavier"} #menu that turns 1/
 
 #ask for the date
 today = date.today().isoformat() #get todays date as text, put it in box "today"
-answer = input("date (press enter for today): ") #ask for date, put it in box "answer"
-if answer == "": #if nothing was typed & enter was pressed
+date_answer = input("date (press enter for today): ") #ask for date, put it in box "answer"
+if date_answer == "": #if nothing was typed & enter was pressed
     workout_date = today #use todays date
 else: #otherwise
-    workout_date = answer #use date that was typed
+    workout_date = date_answer #use date that was typed
 print(workout_date) #print workout date
 
 #ask for sets until Enter is pressed
@@ -55,7 +55,18 @@ while True: #repeat forever (until break)
     new_sets.append(new_set) #add this set to folder
 
 #build the new workout and save it
-new_workout = {"date": workout_date, "sets": new_sets, "cardio": []} #the new page
-workouts.append(new_workout) #add it to the end of the list
+new_cardios = [] #new list for cardio
+while True: #repeat forever (until break)
+    cardio_input = input("cardio: ")#ask user for cardio
+    if cardio_input == "": #if nothing was typed
+        break #stop the loop:
+    minutes = float(input("minutes: "))
+    incline = float(input("incline: "))
+    speed = float(input("speed: "))
+    new_cardio = {"activity type": cardio_input, "minutes": minutes, "incline": incline, "speed": speed }
+    new_cardios.append(new_cardio)
+
+new_workout = {"date": workout_date, "sets": new_sets, "cardio": new_cardios} #the new page
+workouts.append(new_workout) #add to the end of the list
 with open("workouts.json", "w") as file: #open file to write
     json.dump(workouts, file, indent=4) #write all workouts into it neatly
