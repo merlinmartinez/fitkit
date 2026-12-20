@@ -6,6 +6,10 @@ from datetime import date #grab the date tool from the datetime toolbox
 with open("workouts.json") as file: #open workouts.json and call it file, closes automatically after
     workouts = json.load(file) #read file and put data into the box workouts
 
+#load my saved exercise menu
+with open("exercises.json") as file: #open exercises.json and call it file, closes automatically after
+    exercises_list = json.load(file) #read file and put data into the box exercise names
+
 #print every workout like my gym log
 for one_workout in workouts: #for go thru each workout in the list  and print it
     #summary= print date and each set (with notes) with a gap between exercises
@@ -43,29 +47,35 @@ print(workout_date) #print workout date
 #ask for sets until Enter is pressed
 new_sets = [] #empty folder to collect the sets
 while True: #repeat forever (until break)
+    for number, exercise_name in enumerate(exercises_list, start=1):
+        print(number, exercise_name)
     exercise = input("exercise: ") #ask user for exercise
     if exercise == "": #if nothing was typed
-        break #stop the loop
+        break #stop the loop 
+    position = int(exercise) - 1
+    exercise_name = exercises_list[position]
+            
 
     set_type = input("set type (1=warmup 2=working 3=heavier): ") #ask for set type #, save in box "set_type"
     weight = float(input("weight: ")) #ask for weight, turn into dec
     reps = int(input("reps: ")) #ask for reps, turn into whole #
    
-    new_set = {"exercise": exercise, "set type": set_types[set_type], "weight": weight, "reps": reps}  #put 4 answers into 1 set
+    new_set = {"exercise": exercise_name, "set type": set_types[set_type], "weight": weight, "reps": reps}  #put 4 answers into 1 set
     new_sets.append(new_set) #add this set to folder
 
-#build the new workout and save it
+#ask for cardio until Enter is pressed
 new_cardios = [] #new list for cardio
 while True: #repeat forever (until break)
     cardio_input = input("cardio: ")#ask user for cardio
     if cardio_input == "": #if nothing was typed
         break #stop the loop:
-    minutes = float(input("minutes: "))
-    incline = float(input("incline: "))
-    speed = float(input("speed: "))
-    new_cardio = {"activity type": cardio_input, "minutes": minutes, "incline": incline, "speed": speed }
-    new_cardios.append(new_cardio)
+    minutes = float(input("minutes: ")) #ask for minutes, turn into a decimal
+    incline = float(input("incline: ")) #ask for incline, turn into a decimal
+    speed = float(input("speed: ")) #ask for speed, turn into a decimal
+    new_cardio = {"activity type": cardio_input, "minutes": minutes, "incline": incline, "speed": speed } #put the 4 cardio answers into one cardio
+    new_cardios.append(new_cardio) #add this cardio to folder
 
+#build the new workout and save it
 new_workout = {"date": workout_date, "sets": new_sets, "cardio": new_cardios} #the new page
 workouts.append(new_workout) #add to the end of the list
 with open("workouts.json", "w") as file: #open file to write
