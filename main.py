@@ -58,8 +58,14 @@ while True: #repeat forever (until break)
         exercise_name = new_exercise
         exercises_list.append(new_exercise)
     else: 
-        position = int(exercise) - 1
-        exercise_name = exercises_list[position]
+        if exercise.isdigit() and 1 <= int(exercise) <= len(exercises_list):
+            position = int(exercise) - 1
+            exercise_name = exercises_list[position]
+        else:
+            print("          ^")
+            print("not found, pick from or add to list")
+            print()
+            continue
 
     set_type = input("set type (1=warmup 2=working 3=heavier): ") #ask for set type #, save in box "set_type"
     weight = float(input("weight: ")) #ask for weight, turn into dec
@@ -87,3 +93,4 @@ with open("workouts.json", "w") as file: #open file to write
     json.dump(workouts, file, indent=4) #write all workouts into it neatly
 with open("exercises.json", "w") as file: #open file to write
     json.dump(exercises_list, file, indent=4) #write all new workouts into it neatly
+
