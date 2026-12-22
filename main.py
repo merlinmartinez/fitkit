@@ -49,12 +49,17 @@ new_sets = [] #empty folder to collect the sets
 while True: #repeat forever (until break)
     for number, exercise_name in enumerate(exercises_list, start=1):
         print(number, exercise_name)
+    print("0 = add new exercise")
     exercise = input("exercise: ") #ask user for exercise
     if exercise == "": #if nothing was typed
         break #stop the loop 
-    position = int(exercise) - 1
-    exercise_name = exercises_list[position]
-            
+    if exercise == "0":
+        new_exercise = input("new exercise name: ")
+        exercise_name = new_exercise
+        exercises_list.append(new_exercise)
+    else: 
+        position = int(exercise) - 1
+        exercise_name = exercises_list[position]
 
     set_type = input("set type (1=warmup 2=working 3=heavier): ") #ask for set type #, save in box "set_type"
     weight = float(input("weight: ")) #ask for weight, turn into dec
@@ -80,3 +85,5 @@ new_workout = {"date": workout_date, "sets": new_sets, "cardio": new_cardios} #t
 workouts.append(new_workout) #add to the end of the list
 with open("workouts.json", "w") as file: #open file to write
     json.dump(workouts, file, indent=4) #write all workouts into it neatly
+with open("exercises.json", "w") as file: #open file to write
+    json.dump(exercises_list, file, indent=4) #write all new workouts into it neatly
