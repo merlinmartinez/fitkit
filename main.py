@@ -68,6 +68,11 @@ while True: #repeat forever (until break)
             continue
 
     set_type = input("set type (1=warmup 2=working 3=heavier): ") #ask for set type #, save in box "set_type"
+    while set_type not in set_types:
+        set_type = input("not found, pick 1=warmup 2=working 3=heavier): ")
+
+        
+    set_type ("1=warmup 2=working 3=heavier): ")
     weight = float(input("weight: ")) #ask for weight, turn into dec
     reps = int(input("reps: ")) #ask for reps, turn into whole #
    
