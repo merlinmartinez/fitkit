@@ -37,6 +37,8 @@ set_types = {"1": "warm up", "2": "working", "3": "heavier"} #menu that turns 1/
 
 #ask for the date
 today = date.today().isoformat() #get todays date as text, put it in box "today"
+print ("(press ctrl-c at anytime to quit)")
+print()
 date_answer = input("date (press enter for today): ") #ask for date, put it in box "answer"
 if date_answer == "": #if nothing was typed & enter was pressed
     workout_date = today #use todays date
@@ -50,7 +52,7 @@ while True: #repeat forever (until break)
     for number, exercise_name in enumerate(exercises_list, start=1):
         print(number, exercise_name)
     print("0 = add new exercise")
-    exercise = input("exercise: ") #ask user for exercise
+    exercise = input("exercise (enter = done): ") #ask user for exercise
     if exercise == "": #if nothing was typed
         break #stop the loop 
     if exercise == "0":
@@ -71,10 +73,19 @@ while True: #repeat forever (until break)
     while set_type not in set_types:
         set_type = input("not found, pick 1=warmup 2=working 3=heavier): ")
 
-        
-    set_type ("1=warmup 2=working 3=heavier): ")
-    weight = float(input("weight: ")) #ask for weight, turn into dec
-    reps = int(input("reps: ")) #ask for reps, turn into whole #
+    while True:
+        try:
+            weight = float(input("weight: "))
+            break 
+        except ValueError:
+            print("not a number") 
+
+    while True:
+        try:
+            reps = int(input("reps: "))
+            break 
+        except ValueError:
+            print("not a whole number")
    
     new_set = {"exercise": exercise_name, "set type": set_types[set_type], "weight": weight, "reps": reps}  #put 4 answers into 1 set
     new_sets.append(new_set) #add this set to folder
@@ -82,7 +93,7 @@ while True: #repeat forever (until break)
 #ask for cardio until Enter is pressed
 new_cardios = [] #new list for cardio
 while True: #repeat forever (until break)
-    cardio_input = input("cardio: ")#ask user for cardio
+    cardio_input = input("cardio type (enter = done): ")#ask user for cardio
     if cardio_input == "": #if nothing was typed
         break #stop the loop:
     minutes = float(input("minutes: ")) #ask for minutes, turn into a decimal
@@ -98,4 +109,3 @@ with open("workouts.json", "w") as file: #open file to write
     json.dump(workouts, file, indent=4) #write all workouts into it neatly
 with open("exercises.json", "w") as file: #open file to write
     json.dump(exercises_list, file, indent=4) #write all new workouts into it neatly
-
