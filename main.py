@@ -96,9 +96,28 @@ while True: #repeat forever (until break)
     cardio_input = input("cardio type (enter = done): ")#ask user for cardio
     if cardio_input == "": #if nothing was typed
         break #stop the loop:
-    minutes = float(input("minutes: ")) #ask for minutes, turn into a decimal
-    incline = float(input("incline: ")) #ask for incline, turn into a decimal
-    speed = float(input("speed: ")) #ask for speed, turn into a decimal
+
+    while True: #repeat until minutes is a whole number
+        try: #try this (it might crash)
+            minutes = int(input("minutes: ")) #ask for cardio duration, turn it into an integer
+            break #it worked so stop asking
+        except ValueError: #if it crashed with a bad number
+            print("not a whole number") #tell user, then ask again
+
+    while True: #repeat until incline is a dec
+        try: #try this (it might crash)
+            incline = float(input("incline: ")) #ask for cardio incline, turn it into a dec
+            break #it worked so stop asking
+        except ValueError: #if it crashed with a bad number
+            print("not a number") #tell user, then ask again
+
+    while True: #repeat until speed is a dec
+        try: #try this (it might crash)
+            speed = float(input("speed: ")) #ask for cardio speed, turn it into an integer
+            break #it worked so stop asking
+        except ValueError: #if it crashed with a bad number
+            print("not a number") #tell user, then ask again
+    
     new_cardio = {"activity type": cardio_input, "minutes": minutes, "incline": incline, "speed": speed } #put the 4 cardio answers into one cardio
     new_cardios.append(new_cardio) #add this cardio to folder
 
@@ -109,3 +128,4 @@ with open("workouts.json", "w") as file: #open file to write
     json.dump(workouts, file, indent=4) #write all workouts into it neatly
 with open("exercises.json", "w") as file: #open file to write
     json.dump(exercises_list, file, indent=4) #write all new workouts into it neatly
+    
