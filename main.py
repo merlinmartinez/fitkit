@@ -37,9 +37,9 @@ set_types = {"1": "warm up", "2": "working", "3": "heavier"} #menu that turns 1/
 
 #ask for the date
 today = date.today().isoformat() #get todays date as text, put it in box "today"
-print ("(press ctrl-c at anytime to quit)")
-print()
-date_answer = input("date (press enter for today): ") #ask for date, put it in box "answer"
+print ("(press ctrl-c at anytime to quit)") #tell user how to quit
+print() #blank line
+date_answer = input("date (press enter for today): ") #ask for date, put it in box "date_answer"
 if date_answer == "": #if nothing was typed & enter was pressed
     workout_date = today #use todays date
 else: #otherwise
@@ -49,43 +49,43 @@ print(workout_date) #print workout date
 #ask for sets until Enter is pressed
 new_sets = [] #empty folder to collect the sets
 while True: #repeat forever (until break)
-    for number, exercise_name in enumerate(exercises_list, start=1):
-        print(number, exercise_name)
-    print("0 = add new exercise")
+    for number, exercise_name in enumerate(exercises_list, start=1): #go thru the list counting from 1
+        print(number, exercise_name) #show the number and exercise name
+    print("0 = add new exercise") #show option to add new exercise
     exercise = input("exercise (enter = done): ") #ask user for exercise
     if exercise == "": #if nothing was typed
         break #stop the loop 
-    if exercise == "0":
-        new_exercise = input("new exercise name: ")
-        exercise_name = new_exercise
-        exercises_list.append(new_exercise)
-    else: 
-        if exercise.isdigit() and 1 <= int(exercise) <= len(exercises_list):
-            position = int(exercise) - 1
-            exercise_name = exercises_list[position]
-        else:
-            print("          ^")
-            print("not found, pick from or add to list")
-            print()
-            continue
+    if exercise == "0": #if 0 was typed (add new)
+        new_exercise = input("new exercise name: ") #ask for a new name
+        exercise_name = new_exercise #use the new name for this set
+        exercises_list.append(new_exercise) #add it to the exercise list
+    else: #otherwise (a number was typed)
+        if exercise.isdigit() and 1 <= int(exercise) <= len(exercises_list): #if its only digits and its on the menu
+            position = int(exercise) - 1 #turn the menu number into the list spot
+            exercise_name = exercises_list[position] #get exercise name at that spot
+        else: #otherwise (bad answer)
+            print("          ^") #arrow pointing at bad answer
+            print("not found, pick from or add to list") #tell user what to do
+            print() #blank line before the menu
+            continue #skip the rest, go back to the top
 
     set_type = input("set type (1=warmup 2=working 3=heavier): ") #ask for set type #, save in box "set_type"
-    while set_type not in set_types:
-        set_type = input("not found, pick 1=warmup 2=working 3=heavier): ")
+    while set_type not in set_types: #repeat while the answer isnt in the menu
+        set_type = input("not found, pick 1=warmup 2=working 3=heavier): ") #ask again showing the choices
 
-    while True:
-        try:
-            weight = float(input("weight: "))
-            break 
-        except ValueError:
-            print("not a number") 
+    while True: #repeat until the weight is a number
+        try: #try this (it might crash)
+            weight = float(input("weight: ")) #ask for weight, turn it into a decimal
+            break #it worked so stop asking
+        except ValueError: #if it crashed with a bad number
+            print("not a number")  #tell user, then ask again
 
-    while True:
-        try:
-            reps = int(input("reps: "))
-            break 
-        except ValueError:
-            print("not a whole number")
+    while True: #repeat until the reps is a whole number
+        try: #try this (it might crash)
+            reps = int(input("reps: ")) #ask for reps, turn it into an integer
+            break #it worked so stop asking
+        except ValueError: #if it crashed with a bad number
+            print("not a whole number") #tell user, then ask again
    
     new_set = {"exercise": exercise_name, "set type": set_types[set_type], "weight": weight, "reps": reps}  #put 4 answers into 1 set
     new_sets.append(new_set) #add this set to folder
