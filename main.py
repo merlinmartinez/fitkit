@@ -10,6 +10,10 @@ with open("workouts.json") as file: #open workouts.json and call it file, closes
 with open("exercises.json") as file: #open exercises.json and call it file, closes automatically after
     exercises_list = json.load(file) #read file and put data into the box exercise names
 
+#load my saved cardio menu
+with open("cardios.json") as file: #open cardios.json and call it file, closes automatically after
+    cardios_list = json.load(file) #read file and put data into the box for cardio_type
+
 #print every workout like my gym log
 for one_workout in workouts: #for go thru each workout in the list  and print it
     #summary= print date and each set (with notes) with a gap between exercises
@@ -93,9 +97,25 @@ while True: #repeat forever (until break)
 #ask for cardio until Enter is pressed
 new_cardios = [] #new list for cardio
 while True: #repeat forever (until break)
+    for number, cardio_name in enumerate(cardios_list, start=1): #go thru the list counting from 1
+        print(number, cardio_name) #show the number and cardio type name
+    print("0 = add new cardio type") #show option to add new cardio
     cardio_input = input("cardio type (enter = done): ")#ask user for cardio
     if cardio_input == "": #if nothing was typed
         break #stop the loop:
+    if cardio_input == "0": #if 0 was typed (add new)
+        new_cardio_type = input("new cardio name: ") #ask for a new name
+        cardio_name = new_cardio_type #use the new name for this set
+        cardios_list.append(new_cardio_type) #add it to the exercise list
+    else: #otherwise (a number was typed)
+        if cardio_input.isdigit() and 1 <= int(cardio_input) <= len(cardios_list): #if its only digits and its on the menu
+            position = int(cardio_input) - 1 #turn the menu number into the list spot
+            cardio_name = cardios_list[position] #get cardio type at that spot
+        else: #otherwise (bad answer)
+            print("          ^") #arrow pointing at bad answer
+            print("not found, pick from or add to list") #tell user what to do
+            print() #blank line before the menu
+            continue #skip the rest, go back to the top
 
     while True: #repeat until minutes is a whole number
         try: #try this (it might crash)
@@ -118,8 +138,8 @@ while True: #repeat forever (until break)
         except ValueError: #if it crashed with a bad number
             print("not a number") #tell user, then ask again
     
-    new_cardio = {"activity type": cardio_input, "minutes": minutes, "incline": incline, "speed": speed } #put the 4 cardio answers into one cardio
-    new_cardios.append(new_cardio) #add this cardio to folder
+    new_cardio = {"activity type": cardio_name, "minutes": minutes, "incline": incline, "speed": speed } #put the 4 cardio answers into one cardio
+    new_cardios.append(new_cardio) #add this to workouts folder
 
 #build the new workout and save it
 new_workout = {"date": workout_date, "sets": new_sets, "cardio": new_cardios} #the new page
@@ -128,4 +148,5 @@ with open("workouts.json", "w") as file: #open file to write
     json.dump(workouts, file, indent=4) #write all workouts into it neatly
 with open("exercises.json", "w") as file: #open file to write
     json.dump(exercises_list, file, indent=4) #write all new workouts into it neatly
-    
+with open("cardios.json", "w") as file: #open file to write
+    json.dump(cardios_list, file, indent=4) #write all cardio types into it neatly

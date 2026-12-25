@@ -29,7 +29,7 @@
             {"exercise": "hip thrust", "set type": "heavier", "weight": 155.0, "reps": 7}
                 ],
     "cardio": [
-            {"activity type": "walk", "minutes": 20.0, "incline": 15.0, "speed": 2.5}
+            {"activity type": "treadmill walk", "minutes": 20.0, "incline": 15.0, "speed": 2.5}
                 ]
     },
 
