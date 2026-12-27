@@ -15,154 +15,159 @@ with open("cardios.json") as file: #open cardios.json and call it file, closes a
     cardios_list = json.load(file) #read file and put data into the box for cardio_type
 
 #show the main menu
+print("F I T K I T")
+print("-------------")
 print("1 = log a workout")
 print("2 = history")
 print("3 = quit")
+main_menu_input = input("choose: ") #waits for typing & puts answer in that box
+if main_menu_input == "2": #if user input 2
+    #print every workout like my gym log
+    for one_workout in workouts: #for go thru each workout in the list  and print it
+        #summary= print date and each set (with notes) with a gap between exercises
+        print(one_workout["date"]) #print workout date
+        previous_exercise = "" #create a variable , empty note to remember the last exercise
+        for one_set in one_workout["sets"]: #for=go thru the sets list one at a time 
+            if one_set["exercise"] != previous_exercise: #if singular set isnt the same exercise as the previous one
+                print() #separate with a gap
+            if "note" in one_set: #if set has a note
+                print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})") #print the set with its note
+            else: #if set does not have a note
+                print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it
+            previous_exercise = one_set["exercise"] #rmm this sets exercise for the next set
 
-#print every workout like my gym log
-for one_workout in workouts: #for go thru each workout in the list  and print it
-    #summary= print date and each set (with notes) with a gap between exercises
-    print(one_workout["date"]) #print workout date
-    previous_exercise = "" #create a variable , empty note to remember the last exercise
-    for one_set in one_workout["sets"]: #for=go thru the sets list one at a time 
-        if one_set["exercise"] != previous_exercise: #if singular set isnt the same exercise as the previous one
-            print() #separate with a gap
-        if "note" in one_set: #if set has a note
-            print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})") #print the set with its note
-        else: #if set does not have a note
-            print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it
-        previous_exercise = one_set["exercise"] #rmm this sets exercise for the next set
+        print() #gap before cardio
 
-    print() #gap before cardio
+        #print cardio after a gap
+        for one_cardio in one_workout["cardio"]: #for=go thru each cardio set in the list one at a time 
+            print(f"cardio - {one_cardio["activity type"]}: {one_cardio["minutes"]:g} min, incline: {one_cardio["incline"]:g}, speed: {one_cardio["speed"]:g}") #print cardio line
 
-    #print cardio after a gap
-    for one_cardio in one_workout["cardio"]: #for=go thru each cardio set in the list one at a time 
-        print(f"cardio - {one_cardio["activity type"]}: {one_cardio["minutes"]:g} min, incline: {one_cardio["incline"]:g}, speed: {one_cardio["speed"]:g}") #print cardio line
-
-    print() #gap between days
+        print() #gap between days
 
 #set type menu
 set_types = {"1": "warm up", "2": "working", "3": "heavier"} #menu that turns 1/2/3 into set type word
 
-#ask for the date
-today = date.today().isoformat() #get todays date as text, put it in box "today"
-print ("(press ctrl-c at anytime to quit)") #tell user how to quit
-print() #blank line
-date_answer = input("date (press enter for today): ") #ask for date, put it in box "date_answer"
-if date_answer == "": #if nothing was typed & enter was pressed
-    workout_date = today #use todays date
-else: #otherwise
-    workout_date = date_answer #use date that was typed
-print(workout_date) #print workout date
+if main_menu_input == "1": #if user input choice 1 on main menu
+    #ask for the date
+    today = date.today().isoformat() #get todays date as text, put it in box "today"
+    print() #blank line
+    print ("(press ctrl-c at anytime to quit)") #tell user how to quit
+    print() #blank line
+    date_answer = input("date (press enter for today): ") #ask for date, put it in box "date_answer"
+    if date_answer == "": #if nothing was typed & enter was pressed
+        workout_date = today #use todays date
+    else: #otherwise
+        workout_date = date_answer #use date that was typed
+    print(workout_date) #print workout date
 
-#ask for sets until Enter is pressed
-new_sets = [] #empty folder to collect the sets
-while True: #repeat forever (until break)
+    #ask for sets until Enter is pressed
+    new_sets = [] #empty folder to collect the sets
+    while True: #repeat forever (until break)
     #show the exercise menu
-    for number, exercise_name in enumerate(exercises_list, start=1): #go thru the list counting from 1
-        print(number, exercise_name) #show the number and exercise name
-    print("0 = add new exercise") #show option to add new exercise
-    #ask for exercise and check answer
-    exercise = input("exercise (enter = done): ") #ask user for exercise
-    if exercise == "": #if nothing was typed
-        break #stop the loop 
-    if exercise == "0": #if 0 was typed (add new)
-        new_exercise = input("new exercise name: ") #ask for a new name
-        exercise_name = new_exercise #use the new name for this set
-        exercises_list.append(new_exercise) #add it to the exercise list
-    else: #otherwise (a number was typed)
-        if exercise.isdigit() and 1 <= int(exercise) <= len(exercises_list): #if its only digits and its on the menu
-            position = int(exercise) - 1 #turn the menu number into the list spot
-            exercise_name = exercises_list[position] #get exercise name at that spot
-        else: #otherwise (bad answer)
-            print("          ^") #arrow pointing at bad answer
-            print("not found, pick from or add to list") #tell user what to do
-            print() #blank line before the menu
-            continue #skip the rest, go back to the top
+        for number, exercise_name in enumerate(exercises_list, start=1): #go thru the list counting from 1
+            print(number, exercise_name) #show the number and exercise name
+        print("0 = add new exercise") #show option to add new exercise
+        #ask for exercise and check answer
+        exercise = input("exercise (enter = done): ") #ask user for exercise
+        if exercise == "": #if nothing was typed
+            break #stop the loop 
+        if exercise == "0": #if 0 was typed (add new)
+            new_exercise = input("new exercise name: ") #ask for a new name
+            exercise_name = new_exercise #use the new name for this set
+            exercises_list.append(new_exercise) #add it to the exercise list
+        else: #otherwise (a number was typed)
+            if exercise.isdigit() and 1 <= int(exercise) <= len(exercises_list): #if its only digits and its on the menu
+                position = int(exercise) - 1 #turn the menu number into the list spot
+                exercise_name = exercises_list[position] #get exercise name at that spot
+            else: #otherwise (bad answer)
+                print("          ^") #arrow pointing at bad answer
+                print("not found, pick from or add to list") #tell user what to do
+                print() #blank line before the menu
+                continue #skip the rest, go back to the top
 
-    #ask for set type until its 1, 2, or 3
-    set_type = input("set type (1=warmup 2=working 3=heavier): ") #ask for set type #, save in box "set_type"
-    while set_type not in set_types: #repeat while the answer isnt in the menu
-        set_type = input("not found, pick 1=warmup 2=working 3=heavier): ") #ask again showing the choices
+        #ask for set type until its 1, 2, or 3
+        set_type = input("set type (1=warmup 2=working 3=heavier): ") #ask for set type #, save in box "set_type"
+        while set_type not in set_types: #repeat while the answer isnt in the menu
+            set_type = input("not found, pick 1=warmup 2=working 3=heavier): ") #ask again showing the choices
 
-    #ask for weight until its a number
-    while True: #repeat until the weight is a number
-        try: #try this (it might crash)
-            weight = float(input("weight: ")) #ask for weight, turn it into a decimal
-            break #it worked so stop asking
-        except ValueError: #if it crashed with a bad number
-            print("not a number")  #tell user, then ask again
+        #ask for weight until its a number
+        while True: #repeat until the weight is a number
+            try: #try this (it might crash)
+                weight = float(input("weight: ")) #ask for weight, turn it into a decimal
+                break #it worked so stop asking
+            except ValueError: #if it crashed with a bad number
+                print("not a number")  #tell user, then ask again
 
-    #ask for reps until its a whole number
-    while True: #repeat until the reps is a whole number
-        try: #try this (it might crash)
-            reps = int(input("reps: ")) #ask for reps, turn it into an integer
-            break #it worked so stop asking
-        except ValueError: #if it crashed with a bad number
-            print("not a whole number") #tell user, then ask again
+        #ask for reps until its a whole number
+        while True: #repeat until the reps is a whole number
+            try: #try this (it might crash)
+                reps = int(input("reps: ")) #ask for reps, turn it into an integer
+                break #it worked so stop asking
+            except ValueError: #if it crashed with a bad number
+                print("not a whole number") #tell user, then ask again
 
-    #pack the set (all inputs) and add it to todays sets
-    new_set = {"exercise": exercise_name, "set type": set_types[set_type], "weight": weight, "reps": reps}  #put 4 answers into 1 set
-    new_sets.append(new_set) #add this set to folder
+        #pack the set (all inputs) and add it to todays sets
+        new_set = {"exercise": exercise_name, "set type": set_types[set_type], "weight": weight, "reps": reps}  #put 4 answers into 1 set
+        new_sets.append(new_set) #add this set to folder
 
-#ask for cardio until Enter is pressed
-new_cardios = [] #new list for cardio
-while True: #repeat forever (until break)
-    #show the cardio menu
-    for number, cardio_name in enumerate(cardios_list, start=1): #go thru the list counting from 1
-        print(number, cardio_name) #show the number and cardio type name
-    print("0 = add new cardio type") #show option to add new cardio
-    #ask for cardio type and check answer
-    cardio_input = input("cardio type (enter = done): ")#ask user for cardio
-    if cardio_input == "": #if nothing was typed
-        break #stop the loop:
-    if cardio_input == "0": #if 0 was typed (add new)
-        new_cardio_type = input("new cardio name: ") #ask for a new name
-        cardio_name = new_cardio_type #put new name in cardio_name so it gets saved
-        cardios_list.append(new_cardio_type) #add it to the cardio list
-    else: #otherwise (a number was typed)
-        if cardio_input.isdigit() and 1 <= int(cardio_input) <= len(cardios_list): #if its only digits and its on the menu
-            position = int(cardio_input) - 1 #turn the menu number into the list spot
-            cardio_name = cardios_list[position] #get cardio type at that spot
-        else: #otherwise (bad answer)
-            print("          ^") #arrow pointing at bad answer
-            print("not found, pick from or add to list") #tell user what to do
-            print() #blank line before the menu
-            continue #skip the rest, go back to the top
+    #ask for cardio until Enter is pressed
+    new_cardios = [] #new list for cardio
+    while True: #repeat forever (until break)
+        #show the cardio menu
+        for number, cardio_name in enumerate(cardios_list, start=1): #go thru the list counting from 1
+            print(number, cardio_name) #show the number and cardio type name
+        print("0 = add new cardio type") #show option to add new cardio
+        #ask for cardio type and check answer
+        cardio_input = input("cardio type (enter = done): ")#ask user for cardio
+        if cardio_input == "": #if nothing was typed
+            break #stop the loop:
+        if cardio_input == "0": #if 0 was typed (add new)
+            new_cardio_type = input("new cardio name: ") #ask for a new name
+            cardio_name = new_cardio_type #put new name in cardio_name so it gets saved
+            cardios_list.append(new_cardio_type) #add it to the cardio list
+        else: #otherwise (a number was typed)
+            if cardio_input.isdigit() and 1 <= int(cardio_input) <= len(cardios_list): #if its only digits and its on the menu
+                position = int(cardio_input) - 1 #turn the menu number into the list spot
+                cardio_name = cardios_list[position] #get cardio type at that spot
+            else: #otherwise (bad answer)
+                print("          ^") #arrow pointing at bad answer
+                print("not found, pick from or add to list") #tell user what to do
+                print() #blank line before the menu
+                continue #skip the rest, go back to the top
 
-    #ask for minutes, incline, and speed until theyre numbers
-    while True: #repeat until minutes is a whole number
-        try: #try this (it might crash)
-            minutes = int(input("minutes: ")) #ask for cardio duration, turn it into an integer
-            break #it worked so stop asking
-        except ValueError: #if it crashed with a bad number
-            print("not a whole number") #tell user, then ask again
+        #ask for minutes, incline, and speed until theyre numbers
+        while True: #repeat until minutes is a whole number
+            try: #try this (it might crash)
+                minutes = int(input("minutes: ")) #ask for cardio duration, turn it into an integer
+                break #it worked so stop asking
+            except ValueError: #if it crashed with a bad number
+                print("not a whole number") #tell user, then ask again
 
-    while True: #repeat until incline is a dec
-        try: #try this (it might crash)
-            incline = float(input("incline: ")) #ask for cardio incline, turn it into a dec
-            break #it worked so stop asking
-        except ValueError: #if it crashed with a bad number
-            print("not a number") #tell user, then ask again
+        while True: #repeat until incline is a dec
+            try: #try this (it might crash)
+                incline = float(input("incline: ")) #ask for cardio incline, turn it into a dec
+                break #it worked so stop asking
+            except ValueError: #if it crashed with a bad number
+                print("not a number") #tell user, then ask again
 
-    while True: #repeat until speed is a dec
-        try: #try this (it might crash)
-            speed = float(input("speed: ")) #ask for cardio speed, turn it into a dec
-            break #it worked so stop asking
-        except ValueError: #if it crashed with a bad number
-            print("not a number") #tell user, then ask again
+        while True: #repeat until speed is a dec
+            try: #try this (it might crash)
+                speed = float(input("speed: ")) #ask for cardio speed, turn it into a dec
+                break #it worked so stop asking
+            except ValueError: #if it crashed with a bad number
+                print("not a number") #tell user, then ask again
 
-    #put the cardio answers together and add it to todays cardio
-    new_cardio = {"activity type": cardio_name, "minutes": minutes, "incline": incline, "speed": speed } #put the 4 cardio answers into one cardio
-    new_cardios.append(new_cardio) #add this cardio to the list of cardio i did for this workout
+        #put the cardio answers together and add it to todays cardio
+        new_cardio = {"activity type": cardio_name, "minutes": minutes, "incline": incline, "speed": speed } #put the 4 cardio answers into one cardio
+        new_cardios.append(new_cardio) #add this cardio to the list of cardio i did for this workout
 
-#build the new workout and save it
-new_workout = {"date": workout_date, "sets": new_sets, "cardio": new_cardios} #the new page
-workouts.append(new_workout) #add to the end of the list
-#save all 3 files
-with open("workouts.json", "w") as file: #open file to write
-    json.dump(workouts, file, indent=4) #write all workouts into it neatly
-with open("exercises.json", "w") as file: #open file to write
-    json.dump(exercises_list, file, indent=4) #write all new exercise names into it neatly
-with open("cardios.json", "w") as file: #open file to write
-    json.dump(cardios_list, file, indent=4) #write all cardio types into it neatly
+    #build the new workout and save it
+    new_workout = {"date": workout_date, "sets": new_sets, "cardio": new_cardios} #the new page
+    workouts.append(new_workout) #add to the end of the list
+    #save all 3 files
+    with open("workouts.json", "w") as file: #open file to write
+        json.dump(workouts, file, indent=4) #write all workouts into it neatly
+    with open("exercises.json", "w") as file: #open file to write
+        json.dump(exercises_list, file, indent=4) #write all new exercise names into it neatly
+    with open("cardios.json", "w") as file: #open file to write
+        json.dump(cardios_list, file, indent=4) #write all cardio types into it neatly
