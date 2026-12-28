@@ -14,6 +14,9 @@ with open("exercises.json") as file: #open exercises.json and call it file, clos
 with open("cardios.json") as file: #open cardios.json and call it file, closes automatically after
     cardios_list = json.load(file) #read file and put data into the box for cardio_type
 
+#set type menu
+set_types = {"1": "warm up", "2": "working", "3": "heavier"} #menu that turns 1/2/3 into set type word
+
 while True: #repeat forever (until break)
     #show the main menu
     print("F I T K I T")
@@ -45,10 +48,7 @@ while True: #repeat forever (until break)
 
             print() #gap between days
 
-    #set type menu
-    set_types = {"1": "warm up", "2": "working", "3": "heavier"} #menu that turns 1/2/3 into set type word
-
-    if main_menu_input == "1": #if user input choice 1 on main menu
+    elif main_menu_input == "1": #or else, if user input 1 on main menu
         #ask for the date
         today = date.today().isoformat() #get todays date as text, put it in box "today"
         print() #blank line
@@ -172,5 +172,8 @@ while True: #repeat forever (until break)
             json.dump(exercises_list, file, indent=4) #write all new exercise names into it neatly
         with open("cardios.json", "w") as file: #open file to write
             json.dump(cardios_list, file, indent=4) #write all cardio types into it neatly
-    if main_menu_input == "3": #if the user input 3 on main menu
+    
+    elif main_menu_input == "3": #or else, if user input 3 on main menu
         break #stop completely
+    else: #otherwise (bad answer)
+        print("not found, pick 1, 2, 3") #tells user the error
