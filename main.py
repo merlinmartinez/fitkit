@@ -1,4 +1,4 @@
-#tools
+#tools 
 import json #grab the json tool
 from datetime import date #grab the date tool from the datetime toolbox
 
@@ -88,7 +88,20 @@ while True: #repeat forever (until break)
                 print() #gap before the main menu
 
         elif history_menu_input == "3": #if user input 3
-            print("coming soon") #placeholder
+            for number, exercise_name in enumerate(exercises_list, start=1): #go thru exercise list counting from 1
+                print(number, exercise_name) #show number and exercise name
+            exercise_name_selection = input("choose exercise: ") #ask which exercise, put answer in exercise_name_selection
+            if exercise_name_selection.isdigit() and 1 <= int(exercise_name_selection) <= len(exercises_list): #if its only digits and its on the workout list
+                position = int(exercise_name_selection) - 1 #turn exercise number into the list spot
+                exercise_name = exercises_list[position] #grab exercise at that spot and put it in exercise_name
+                for one_workout in workouts: #for=go thru each workout day
+                    print() #print gap between days
+                    for one_set in one_workout["sets"]: #for=go thru the sets list one at a time
+                        if exercise_name == one_set["exercise"]: #if this set is the exercise i picked
+                            if "note" in one_set: #if set has a note 
+                                print(f"{one_workout["date"]} / {one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})") #print the set with its note
+                            else: #if set does not have a note
+                                print(f"{one_workout["date"]} / {one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it     
 
     elif main_menu_input == "1": #or else, if user input 1 on main menu
         #ask for the date
@@ -182,7 +195,7 @@ while True: #repeat forever (until break)
             while True: #repeat until minutes is a whole number
                 try: #try this (it might crash)
                     minutes = int(input("minutes: ")) #ask for cardio duration, turn it into an integer
-                    break #it worked so stop asking
+                    break #it worked so stop askng
                 except ValueError: #if it crashed with a bad number
                     print("not a whole number") #tell user, then ask again
 
