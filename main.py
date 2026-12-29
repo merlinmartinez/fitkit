@@ -19,94 +19,107 @@ set_types = {"1": "warm up", "2": "working", "3": "heavier"} #menu that turns 1/
 
 while True: #repeat forever (until break)
     #show the main menu
+    print() #neat gap
     print("F I T K I T") #title
     print("-------------") #neat border
+    print("(press ctrl-c at anytime to quit)") #teach user how to quit program
+    print() #neat gap
     print("1 = log a workout") #choice menu 1
     print("2 = history") #choice menu 2
     print("3 = quit") #choice menu 3
     main_menu_input = input("choose: ") #waits for typing & puts answer in main_menu_input
-    
+    print() #neat gap
+
     if main_menu_input == "2": #if user input 2
-        #print mini menu for choice 2
-        print("1 = all workouts") #choice menu 1
-        print("2 = one date") #choice menu 2
-        print("3 = one exercise") #choice menu 3
-        history_menu_input = input("choose: ") #waits for typing & puts answer in history_menu_input
-        
-        if history_menu_input == "1": #if user input 1
-            #print every workout like my gym log
-            for one_workout in workouts: #for go thru each workout in the list and print it
-                #summary= print date and each set (with notes) with a gap between exercises
-                print(one_workout["date"]) #print workout date
-                previous_exercise = "" #create a variable , empty note to remember the last exercise
-                for one_set in one_workout["sets"]: #for=go thru the sets list one at a time 
-                    if one_set["exercise"] != previous_exercise: #if singular set isnt the same exercise as the previous one
-                        print() #separate with a gap
-                    if "note" in one_set: #if set has a note
-                        print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})") #print the set with its note
-                    else: #if set does not have a note
-                        print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it
-                    previous_exercise = one_set["exercise"] #rmm this sets exercise for the next set
+        while True: #repeat history menu until 4   
+            #print mini menu for choice 2
+            print("1 = all workouts") #choice menu 1
+            print("2 = one date") #choice menu 2
+            print("3 = one exercise") #choice menu 3
+            print("4 = back to main menu") #choice menu 4
+            history_menu_input = input("choose: ") #waits for typing & puts answer in history_menu_input
+            print() #neat gap
 
-                print() #gap before cardio
+            if history_menu_input == "1": #if user input 1
+                #print every workout like my gym log
+                for one_workout in workouts: #for go thru each workout in the list and print it
+                    #summary= print date and each set (with notes) with a gap between exercises
+                    print(one_workout["date"]) #print workout date
+                    previous_exercise = "" #create a variable , empty note to remember the last exercise
+                    for one_set in one_workout["sets"]: #for=go thru the sets list one at a time 
+                        if one_set["exercise"] != previous_exercise: #if singular set isnt the same exercise as the previous one
+                            print() #separate with a gap
+                        if "note" in one_set: #if set has a note
+                            print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})") #print the set with its note
+                        else: #if set does not have a note
+                            print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it
+                        previous_exercise = one_set["exercise"] #rmm this sets exercise for the next set
 
-                #print cardio after a gap
-                for one_cardio in one_workout["cardio"]: #for=go thru each cardio set in the list one at a time 
-                    print(f"cardio - {one_cardio["activity type"]}: {one_cardio["minutes"]:g} min, incline: {one_cardio["incline"]:g}, speed: {one_cardio["speed"]:g}") #print cardio line
+                    print() #gap before cardio
 
-                print() #gap between days
+                    #print cardio after a gap
+                    for one_cardio in one_workout["cardio"]: #for=go thru each cardio set in the list one at a time 
+                        print(f"cardio - {one_cardio["activity type"]}: {one_cardio["minutes"]:g} min, incline: {one_cardio["incline"]:g}, speed: {one_cardio["speed"]:g}") #print cardio line
 
-        elif history_menu_input == "2": #if user input 2 (one date)
-            for number, one_workout in enumerate(workouts, start=1): #for go thru each workout counting from 1
-                print(number, one_workout["date"]) #show the number and that workouts date 
-            history_search_date_num = input("choose date: ") #ask which date number, put answer in history_search_date_num
-            if history_search_date_num.isdigit() and 1 <= int(history_search_date_num) <= len(workouts): #if its only digits and its on the date list
-                position = int(history_search_date_num) - 1 #turn menu number into the list spot
-                one_workout = workouts[position] #grab workout at that spot and put it in one_workout
-                print(one_workout["date"]) #print workout date
+                    print() #gap between days
 
-                previous_exercise = "" #create a variable , empty note to remember the last exercise
-                for one_set in one_workout["sets"]: #for=go thru the sets list one at a time 
-                    if one_set["exercise"] != previous_exercise: #if singular set isnt the same exercise as the previous one
-                        print() #separate with a gap
-                    if "note" in one_set: #if set has a note
-                        print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})") #print the set with its note
-                    else: #if set does not have a note
-                        print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it
-                    previous_exercise = one_set["exercise"] #rmm this sets exercise for the next set
+            elif history_menu_input == "2": #if user input 2 (one date)
+                for number, one_workout in enumerate(workouts, start=1): #for go thru each workout counting from 1
+                    print(number, one_workout["date"]) #show the number and that workouts date 
+                history_search_date_num = input("choose date: ") #ask which date number, put answer in history_search_date_num
+                if history_search_date_num.isdigit() and 1 <= int(history_search_date_num) <= len(workouts): #if its only digits and its on the date list
+                    position = int(history_search_date_num) - 1 #turn menu number into the list spot
+                    one_workout = workouts[position] #grab workout at that spot and put it in one_workout
+                    print(one_workout["date"]) #print workout date
 
-                print() #gap before cardio
+                    previous_exercise = "" #create a variable , empty note to remember the last exercise
+                    for one_set in one_workout["sets"]: #for=go thru the sets list one at a time 
+                        if one_set["exercise"] != previous_exercise: #if singular set isnt the same exercise as the previous one
+                            print() #separate with a gap
+                        if "note" in one_set: #if set has a note
+                            print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})") #print the set with its note
+                        else: #if set does not have a note
+                            print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it
+                        previous_exercise = one_set["exercise"] #rmm this sets exercise for the next set
 
-                #print cardio after a gap
-                for one_cardio in one_workout["cardio"]: #for=go thru each cardio set in the list one at a time 
-                    print(f"cardio - {one_cardio["activity type"]}: {one_cardio["minutes"]:g} min, incline: {one_cardio["incline"]:g}, speed: {one_cardio["speed"]:g}") #print cardio line
+                    print() #gap before cardio
 
-                print() #gap between days
-            else: #otherwise (not on the date list)
-                print("             ^") #neater gap for invalid choice
-                print("not found, pick a number from the list") #tell user their input isnt on the list
-                print() #gap before the main menu
+                    #print cardio after a gap
+                    for one_cardio in one_workout["cardio"]: #for=go thru each cardio set in the list one at a time 
+                        print(f"cardio - {one_cardio["activity type"]}: {one_cardio["minutes"]:g} min, incline: {one_cardio["incline"]:g}, speed: {one_cardio["speed"]:g}") #print cardio line
 
-        elif history_menu_input == "3": #if user input 3
-            for number, exercise_name in enumerate(exercises_list, start=1): #go thru exercise list counting from 1
-                print(number, exercise_name) #show number and exercise name
-            exercise_name_selection = input("choose exercise: ") #ask which exercise, put answer in exercise_name_selection
-            if exercise_name_selection.isdigit() and 1 <= int(exercise_name_selection) <= len(exercises_list): #if its only digits and its on the workout list
-                position = int(exercise_name_selection) - 1 #turn exercise number into the list spot
-                exercise_name = exercises_list[position] #grab exercise at that spot and put it in exercise_name
-                for one_workout in workouts: #for=go thru each workout day
-                    print() #print gap between days
-                    for one_set in one_workout["sets"]: #for=go thru the sets list one at a time
-                        if exercise_name == one_set["exercise"]: #if this set is the exercise i picked
-                            if "note" in one_set: #if set has a note 
-                                print(f"{one_workout["date"]} / {one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})") #print the set with its note
-                            else: #if set does not have a note
-                                print(f"{one_workout["date"]} / {one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it     
+                    print() #gap between days
+                else: #otherwise (not on the date list)
+                    print("             ^") #neater gap for invalid choice
+                    print("not found, pick a number from the list") #tell user their input isnt on the list
+                    print() #gap before the main menu
+
+            elif history_menu_input == "3": #if user input 3
+                for number, exercise_name in enumerate(exercises_list, start=1): #go thru exercise list counting from 1
+                    print(number, exercise_name) #show number and exercise name
+                exercise_name_selection = input("choose exercise: ") #ask which exercise, put answer in exercise_name_selection
+                if exercise_name_selection.isdigit() and 1 <= int(exercise_name_selection) <= len(exercises_list): #if its only digits and its on the workout list
+                    position = int(exercise_name_selection) - 1 #turn exercise number into the list spot
+                    exercise_name = exercises_list[position] #grab exercise at that spot and put it in exercise_name
+                    for one_workout in workouts: #for=go thru each workout day
+                        print() #print gap between days
+                        for one_set in one_workout["sets"]: #for=go thru the sets list one at a time
+                            if exercise_name == one_set["exercise"]: #if this set is the exercise i picked
+                                if "note" in one_set: #if set has a note 
+                                    print(f"{one_workout["date"]} / {one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})") #print the set with its note
+                                else: #if set does not have a note
+                                    print(f"{one_workout["date"]} / {one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it     
+                else: #otherwise (bad answer)
+                    print("                 ^") #neater gap for invalid choice
+                    print("not found, select number from list") #tell user their input isnt on the list
+                    print() #gap before history menu again
+            elif history_menu_input == "4": #or else, if user input 4
+                break #leave history, back to main menu
             else: #otherwise (bad answer)
-                print("                 ^") #neater gap for invalid choice
                 print("not found, select number from list") #tell user their input isnt on the list
-                print() #gap before prompt again
-
+                print() #gap before history menu again
+                
+        
     elif main_menu_input == "1": #or else, if user input 1 on main menu
         #ask for the date
         today = date.today().isoformat() #get todays date as text, put it in box "today"
