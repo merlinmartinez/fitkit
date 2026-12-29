@@ -102,6 +102,10 @@ while True: #repeat forever (until break)
                                 print(f"{one_workout["date"]} / {one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})") #print the set with its note
                             else: #if set does not have a note
                                 print(f"{one_workout["date"]} / {one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it     
+            else: #otherwise (bad answer)
+                print("                 ^") #neater gap for invalid choice
+                print("not found, select number from list") #tell user their input isnt on the list
+                print() #gap before prompt again
 
     elif main_menu_input == "1": #or else, if user input 1 on main menu
         #ask for the date
