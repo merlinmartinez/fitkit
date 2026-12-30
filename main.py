@@ -17,6 +17,13 @@ with open("cardios.json") as file: #open cardios.json and call it file, closes a
 #set type menu
 set_types = {"1": "warm up", "2": "working", "3": "heavier"} #menu that turns 1/2/3 into set type word
 
+#recipe for printing one set
+def print_set(one_set):
+    if "note" in one_set: #if set has a note
+        print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})") #print the set with its note
+    else: #if set does not have a note
+        print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it  
+
 while True: #repeat forever (until break)
     #show the main menu
     print() #neat gap
@@ -49,10 +56,7 @@ while True: #repeat forever (until break)
                     for one_set in one_workout["sets"]: #for=go thru the sets list one at a time 
                         if one_set["exercise"] != previous_exercise: #if singular set isnt the same exercise as the previous one
                             print() #separate with a gap
-                        if "note" in one_set: #if set has a note
-                            print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})") #print the set with its note
-                        else: #if set does not have a note
-                            print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it
+                        print_set(one_set) #use recipe to print this set
                         previous_exercise = one_set["exercise"] #rmm this sets exercise for the next set
 
                     print() #gap before cardio
@@ -76,10 +80,7 @@ while True: #repeat forever (until break)
                     for one_set in one_workout["sets"]: #for=go thru the sets list one at a time 
                         if one_set["exercise"] != previous_exercise: #if singular set isnt the same exercise as the previous one
                             print() #separate with a gap
-                        if "note" in one_set: #if set has a note
-                            print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})") #print the set with its note
-                        else: #if set does not have a note
-                            print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it
+                        print_set(one_set) #use recipe to print this set
                         previous_exercise = one_set["exercise"] #rmm this sets exercise for the next set
 
                     print() #gap before cardio
@@ -103,12 +104,11 @@ while True: #repeat forever (until break)
                     exercise_name = exercises_list[position] #grab exercise at that spot and put it in exercise_name
                     for one_workout in workouts: #for=go thru each workout day
                         print() #print gap between days
+                        print(one_workout["date"]) #print workout date
                         for one_set in one_workout["sets"]: #for=go thru the sets list one at a time
                             if exercise_name == one_set["exercise"]: #if this set is the exercise i picked
-                                if "note" in one_set: #if set has a note 
-                                    print(f"{one_workout["date"]} / {one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]} ({one_set["note"]})") #print the set with its note
-                                else: #if set does not have a note
-                                    print(f"{one_workout["date"]} / {one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it     
+                                print_set(one_set)#use recipe to print this set
+                                
                 else: #otherwise (bad answer)
                     print("                 ^") #neater gap for invalid choice
                     print("not found, select number from list") #tell user their input isnt on the list
@@ -119,7 +119,6 @@ while True: #repeat forever (until break)
                 print("not found, select number from list") #tell user their input isnt on the list
                 print() #gap before history menu again
                 
-        
     elif main_menu_input == "1": #or else, if user input 1 on main menu
         #ask for the date
         today = date.today().isoformat() #get todays date as text, put it in box "today"
