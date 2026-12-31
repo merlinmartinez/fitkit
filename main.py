@@ -24,6 +24,16 @@ def print_set(one_set):
     else: #if set does not have a note
         print(f"{one_set["exercise"]} - {one_set["set type"]}: {one_set["weight"]:g} lbs x {one_set["reps"]}") #print without it  
 
+#recipe for picking one workout
+def pick_workout():
+    for number, one_workout in enumerate(workouts, start=1): #for go thru each workout counting from 1
+        print(number, one_workout["date"]) #show the number and that workouts date 
+    history_search_date_num = input("choose date: ") #ask which date number, put answer in history_search_date_num
+    if history_search_date_num.isdigit() and 1 <= int(history_search_date_num) <= len(workouts): #if its only digits and its on the date list
+        position = int(history_search_date_num) - 1 #turn menu number into the list spot
+        one_workout = workouts[position] #grab workout at that spot and put it in one_workout
+        return one_workout #send the chosen day back
+        
 while True: #repeat forever (until break)
     #show the main menu
     print() #neat gap
@@ -33,7 +43,8 @@ while True: #repeat forever (until break)
     print() #neat gap
     print("1 = log a workout") #choice menu 1
     print("2 = history") #choice menu 2
-    print("3 = quit") #choice menu 3
+    print("3 = edit/delete workout") #choice menu 3
+    print("4 = quit") #choice menu 4
     main_menu_input = input("choose: ") #waits for typing & puts answer in main_menu_input
     print() #neat gap
 
@@ -68,12 +79,8 @@ while True: #repeat forever (until break)
                     print() #gap between days
 
             elif history_menu_input == "2": #if user input 2 (one date)
-                for number, one_workout in enumerate(workouts, start=1): #for go thru each workout counting from 1
-                    print(number, one_workout["date"]) #show the number and that workouts date 
-                history_search_date_num = input("choose date: ") #ask which date number, put answer in history_search_date_num
-                if history_search_date_num.isdigit() and 1 <= int(history_search_date_num) <= len(workouts): #if its only digits and its on the date list
-                    position = int(history_search_date_num) - 1 #turn menu number into the list spot
-                    one_workout = workouts[position] #grab workout at that spot and put it in one_workout
+                one_workout = pick_workout()
+                if one_workout is not None:
                     print(one_workout["date"]) #print workout date
 
                     previous_exercise = "" #create a variable , empty note to remember the last exercise
@@ -243,10 +250,14 @@ while True: #repeat forever (until break)
             json.dump(exercises_list, file, indent=4) #write all new exercise names into it neatly
         with open("cardios.json", "w") as file: #open file to write
             json.dump(cardios_list, file, indent=4) #write all cardio types into it neatly
-    
+
     elif main_menu_input == "3": #or else, if user input 3 on main menu
+        print("coming soon") #placeholder
+
+
+    elif main_menu_input == "4": #or else, if user input 4 on main menu
         break #stop completely
     else: #otherwise (bad answer)
         print("        ^") #neater gap for invalid choice
-        print("not found, pick 1, 2, 3") #tells user the error
+        print("not found, pick 1, 2, 3, 4") #tells user the error
         print () #gap
