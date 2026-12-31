@@ -252,17 +252,17 @@ while True: #repeat forever (until break)
             json.dump(cardios_list, file, indent=4) #write all cardio types into it neatly
 
     elif main_menu_input == "3": #or else, if user input 3 on main menu
-        one_workout = pick_workout()
-        if one_workout is not None:
-            print("delete", one_workout["date"])
-            delete_answer = input("are you sure? type y or n:  ")
-            if delete_answer == "y":
-                workouts.remove(one_workout)
+        one_workout = pick_workout() #run pick_workout, put the day it gives back in one_workout
+        if one_workout is not None: #if one_workout is not empty (a real day was picked)
+            print("delete", one_workout["date"]) #show the word delete + that day's date
+            delete_answer = input("are you sure? type y or n:  ") #ask sure?, put their answer in delete_answer
+            if delete_answer == "y": #if their answer is y
+                workouts.remove(one_workout) #take one_workout out of the workouts list
                 with open("workouts.json", "w") as file: #open file to write
                     json.dump(workouts, file, indent=4) #write all workouts into it neatly
-                print("deleted ",one_workout["date"]) 
-            else: #otherwise (bad answer)
-                print ("cancelled,nothing deleted")
+                print("deleted",one_workout["date"])  #show deleted + the date
+            else: #otherwise (bad answer), if their answer was anything but y
+                print("cancelled, nothing deleted") #tell user nothing was removed
                         
         else: #otherwise (bad answer)
             print("          ^") #arrow pointing at bad answer
