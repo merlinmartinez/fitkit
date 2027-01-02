@@ -99,7 +99,7 @@ while True: #repeat forever (until break)
                     print() #gap between days
                 else: #otherwise (not on the date list)
                     print("             ^") #neater gap for invalid choice
-                    print("not found, pick a number from the list") #tell user their input isnt on the list
+                    print("not found, select number from list") #tell user their input isnt on the list
                     print() #gap before the main menu
 
             elif history_menu_input == "3": #if user input 3
@@ -115,7 +115,8 @@ while True: #repeat forever (until break)
                         for one_set in one_workout["sets"]: #for=go thru the sets list one at a time
                             if exercise_name == one_set["exercise"]: #if this set is the exercise i picked
                                 print_set(one_set)#use recipe to print this set
-                                
+                    print() #gap
+
                 else: #otherwise (bad answer)
                     print("                 ^") #neater gap for invalid choice
                     print("not found, select number from list") #tell user their input isnt on the list
@@ -266,7 +267,7 @@ while True: #repeat forever (until break)
                         
         else: #otherwise (bad answer)
             print("          ^") #arrow pointing at bad answer
-            print("not found, pick from list") #tell user what to do
+            print("not found, select number from list") #tell user what to do
             print() #blank line before the menu
 
     elif main_menu_input == "4": #or else, if user input 4 on main menu
